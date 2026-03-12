@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal da Turma</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="menu-superior">
+        <div class="logo-menu">🎓 Portal</div>
+        <ul class="links-menu">
+            <li><button class="btn-menu ativo" onclick="mudarAba('aba-inicio')">Início</button></li>
+            <li><button class="btn-menu" onclick="mudarAba('aba-atividades')">Atividades</button></li>
+            <li><button class="btn-menu" onclick="mudarAba('aba-contatos')">Contatos</button></li>
+        </ul>
+    </nav>
+
+    <header class="hero-animado">
+        <div class="hero-conteudo">
+            <h1>🎓 Portal da Turma</h1>
+            <p id="mensagem-saudacao">Bem-vindo(a)!</p>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        
+        <div id="aba-inicio" class="conteudo-aba">
+            <div class="layout-duas-colunas">
+                
+                <section class="secao-avisos">
+                    <h2>📢 Últimos Avisos</h2>
+                    
+                    <article class="card">
+                        <h3>Prova de Matemática</h3>
+                        <span class="etiqueta-data">15 de Março</span>
+                        <p>Estudar os capítulos 3 e 4 do livro. A prova será no primeiro horário.</p>
+                    </article>
+
+                    <article class="card urgente">
+                        <h3>⚠️ Professor Ausente</h3>
+                        <span class="etiqueta-data">Hoje</span>
+                        <p>O professor de História não virá. Estaremos liberados mais cedo no último horário.</p>
+                    </article>
+                </section>
+
+                <aside class="secao-lateral">
+                    <div class="card regras-container">
+                        <h2>💡 Fique Ligado</h2>
+                        
+                        <div id="regras-dinamicas" class="regra-animada">
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+
+        <div id="aba-atividades" class="conteudo-aba escondido">
+            <h2>📅 Próximas Atividades</h2>
+            
+            <div class="card-atividade">
+                <div class="data-destaque">20<br><span>Mar</span></div>
+                <div class="info-atividade">
+                    <h3>Trabalho de História</h3>
+                    <p>Entregar a maquete sobre o Egito Antigo. Vale 3 pontos.</p>
+                </div>
+            </div>
+            
+            <div class="card-atividade">
+                <div class="data-destaque">25<br><span>Mar</span></div>
+                <div class="info-atividade">
+                    <h3>Seminário de Biologia</h3>
+                    <p>Apresentação dos grupos 1, 2 e 3 sobre Genética.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="aba-contatos" class="conteudo-aba escondido">
+            <h2>🔗 Contatos e Links Rápidos</h2>
+            
+            <div class="grid-contatos">
+                
+                <a href="#" class="card-contato whatsapp">
+                    <span class="icone-contato">📱</span>
+                    <div>
+                        <h3>Grupo da Turma</h3>
+                        <p>WhatsApp Oficial</p>
+                    </div>
+                </a>
+
+                <a href="#" class="card-contato portal">
+                    <span class="icone-contato">🌐</span>
+                    <div>
+                        <h3>Portal da Escola</h3>
+                        <p>Ver Notas e Faltas</p>
+                    </div>
+                </a>
+
+                <a href="mailto:coordenacao@escola.com" class="card-contato email">
+                    <span class="icone-contato">📧</span>
+                    <div>
+                        <h3>Coordenação</h3>
+                        <p>Falar com a Direção</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
