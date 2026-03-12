@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<ul class="links-menu">
+            <li><button class="btn-menu ativo" onclick="mudarAba('aba-inicio')">Início</button></li>
+            <li><button class="btn-menu" onclick="mudarAba('aba-atividades')">Atividades</button></li>
+            <li><button class="btn-menu" onclick="mudarAba('aba-contatos')">Contatos</button></li>
+            <li><button class="btn-menu" onclick="mudarAba('aba-login')">🔒 Admin</button></li>
+        </ul>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -109,9 +116,73 @@
 
             </div>
         </div>
+<div id="aba-login" class="conteudo-aba escondido">
+            <div class="container-login">
+                <div class="card card-login">
+                    <h2>🔒 Área do Admin</h2>
+                    <p>Acesso restrito. Insira suas credenciais.</p>
+                    
+                    <div class="grupo-input">
+                        <label for="admin-user">Usuário</label>
+                        <input type="text" id="admin-user" placeholder="Digite seu usuário" autocomplete="off">
+                    </div>
+                    
+                    <div class="grupo-input">
+                        <label for="admin-senha">Senha</label>
+                        <input type="password" id="admin-senha" placeholder="Digite sua senha">
+                    </div>
+
+                    <p id="msg-erro-login" class="erro-login escondido">Usuário ou senha incorretos!</p>
+                    
+                    <button class="btn-primario" onclick="fazerLogin()">Entrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="aba-admin" class="conteudo-aba escondido">
+            <div class="cabecalho-admin">
+                <h2>⚙️ Painel de Administração</h2>
+                <button class="btn-sair" onclick="sairAdmin()">Sair da Conta</button>
+            </div>
+            
+            <div class="card card-admin-mural">
+                <h3>Gerenciar Mural de Avisos</h3>
+                <p>Aqui você poderá criar, editar e excluir os avisos da turma.</p>
+                <br>
+                <button class="btn-primario" onclick="abrirModalAviso()">+ Criar Novo Aviso</button>
+            </div>
+        </div>
 
     </main>
 
     <script src="script.js"></script>
+
+<div id="modal-aviso" class="modal-overlay escondido">
+    <div class="card modal-card">
+        <h2>📢 Criar Novo Aviso</h2>
+        <p>Preencha os dados para publicar no mural.</p>
+
+        <div class="grupo-input">
+            <label>Título do Aviso</label>
+            <input type="text" id="novo-titulo" placeholder="Ex: Prova de Física">
+        </div>
+
+        <div class="grupo-input">
+            <label>Data / Prazo</label>
+            <input type="text" id="nova-data" placeholder="Ex: 20 de Março">
+        </div>
+
+        <div class="grupo-input">
+            <label>Descrição</label>
+            <textarea id="nova-descricao" rows="3" placeholder="Detalhes do aviso..."></textarea>
+        </div>
+
+        <div class="botoes-modal">
+            <button class="btn-cancelar" onclick="fecharModalAviso()">Cancelar</button>
+            <button class="btn-primario" onclick="salvarAviso()">Publicar Aviso</button>
+        </div>
+    </div>
+</div>
+
 </body>
 </html>
